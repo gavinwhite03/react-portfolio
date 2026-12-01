@@ -1,0 +1,10 @@
+.env
+.venv/
+data/
+.ipynb_checkpoints/
+__pycache__/
+
+# outputs built from a personal Letterboxd history (the notebooks regenerate from build_*_notebook.py)
+*.ipynb
+*.csv
+charts/

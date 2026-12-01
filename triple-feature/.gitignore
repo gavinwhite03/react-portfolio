@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# local Claude Code settings (launch.json is shared; personal settings are not)
+.claude/settings.local.json
+
+# Blender sources and bake intermediates (large; the web exports live in web/public/theater)
+*.blend
+*.blend1
+
+# secrets, anywhere
+.env
+.env.local

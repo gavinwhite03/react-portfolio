@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/triple-feature", "destination": "https://triple-feature.vercel.app/triple-feature" },
+    { "source": "/triple-feature/:path*", "destination": "https://triple-feature.vercel.app/triple-feature/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
