@@ -5,6 +5,7 @@ import personalFinances from '../assests/personalFinances.png'
 import whats4dinnerTEST from '../assests/card-img.png'
 import whats4dinnerCODE from '../assests/card-img-code.png'
 import LMS from '../assests/LMS.png'
+import tripleFeature from '../assests/tripleFeature.jpg'
 
 const Work = () => {
   return (
@@ -89,6 +90,28 @@ const Work = () => {
                                 <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Demo</button>
                             </a>
                             <a href='https://github.com/gavinwhite03/Library-Inventory-Management-System-'>
+                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Grid Item 5: a separate Next.js app (triple-feature/web), served at /triple-feature by the
+                    rewrite in vercel.json, so it's a full page load (<a>), not a router <Link> */}
+                <div
+                style={{backgroundImage: `url(${tripleFeature})`}}
+                className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'>
+
+                    {/* Hover Effects */}
+                    <div className='opacity-0 group-hover:opacity-100 text-center'>
+                        <span className='text-2xl font-bold text-white tracking-wider'>
+                            Triple Feature
+                        </span>
+                        <div className='pt-8 text-center'>
+                            <a href='/triple-feature'>
+                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Try It Out!</button>
+                            </a>
+                            <a href='https://github.com/gavinwhite03/react-portfolio/tree/main/triple-feature'>
                                 <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
                             </a>
                         </div>

@@ -1,0 +1,11 @@
+pandas
+pyarrow
+httpx
+python-dotenv
+tqdm
+jupyter
+ipykernel
+matplotlib
+scikit-learn
+scipy
+ipywidgets
