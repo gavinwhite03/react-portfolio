@@ -385,20 +385,9 @@ function Intro({ seated, onEnter }: { seated: boolean; onEnter: () => void }) {
 function Landing({ onStart }: { onStart: () => void }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="h-7 w-10 bg-[var(--key)]" />
-          <span className="text-sm font-medium">Triple Feature</span>
-        </div>
-        <span className="hidden text-sm text-[var(--ink-dim)] sm:block">Now showing: your three</span>
-      </header>
       <TitleLetters />
       <div>
-        <div className="flex items-baseline gap-4">
-          <span className="blanka text-2xl sm:text-3xl">TRIPLE FEATURE</span>
-          <span className="text-[var(--ink-dim)] sm:text-lg">Find your three</span>
-        </div>
-        <h1 className="display title mt-1 text-[2.3rem] sm:text-[3.4rem]">Three films for tonight</h1>
+        <h1 className="display title text-[2.3rem] sm:text-[3.4rem]">Three films for tonight</h1>
         <p className="caption mt-3 max-w-[46ch] text-[var(--ink-dim)]">
           <span>Picked from your Letterboxd history by people who rate films the way you do. Press play, bring your history, and we&apos;ll find them.</span>
         </p>
