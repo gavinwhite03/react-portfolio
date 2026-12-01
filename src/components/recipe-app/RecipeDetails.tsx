@@ -35,7 +35,7 @@ type NutritionInfo = {
   sugar: string;
 };
 
-type RecipeDetail = {
+type RecipeDetailData = {
   id: number;
   title: string;
   image: string;
@@ -78,7 +78,7 @@ type RecipeDetail = {
 
 function RecipeDetail() {
   const { id } = useParams<{ id: string }>();
-  const [recipe, setRecipe] = useState<RecipeDetail | null>(null);
+  const [recipe, setRecipe] = useState<RecipeDetailData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nutritionInfo, setNutritionInfo] = useState<NutritionInfo | null>(null);

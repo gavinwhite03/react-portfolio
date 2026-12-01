@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
 import premScraping from '../assests/premScraping.png'
-import personalFinances from '../assests/personalFinances.png'
 import whats4dinnerTEST from '../assests/card-img.png'
 import whats4dinnerCODE from '../assests/card-img-code.png'
 import LMS from '../assests/LMS.png'

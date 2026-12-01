@@ -33,6 +33,7 @@ function Recipes() {
 
   useEffect(() => {
     fetchRecipes("pasta");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load the default "pasta" results once, on mount
   }, []);
 
   const buildQueryParams = (query: string) => {
@@ -131,6 +132,7 @@ function Recipes() {
     if (search.trim()) {
       fetchRecipes(search);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when filters change, not on every keystroke in the search box
   }, [filters]);
 
   return (
