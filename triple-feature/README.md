@@ -1,4 +1,4 @@
-# Movie Suggestions
+# Triple Feature
 
 A web app that reads your Letterboxd history, asks a few questions about tonight, and picks three films for you. The
 whole thing plays out inside a 3D movie theatre: you walk in, take your seat, and each page is projected onto the

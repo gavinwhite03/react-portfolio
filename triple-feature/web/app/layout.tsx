@@ -15,7 +15,7 @@ const blanka = localFont({
 const work = Work_Sans({ variable: "--font-work", weight: ["400", "500", "600", "700", "800", "900"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Movie Suggestions",
+  title: "Triple Feature",
   description: "Three films for tonight, picked from your Letterboxd history.",
 };
 

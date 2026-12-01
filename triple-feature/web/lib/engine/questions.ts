@@ -197,26 +197,70 @@ const TIER_ORDER: Tier[] = ["hidden gem", "middle", "well-known"];
 /**
  * The final 3. Watchlist-only pool: the 3 best-scoring films (popularity doesn't matter, the user already wants them).
  * Otherwise one well-known, one middle, one hidden gem; tiers only constrain new discoveries, a watchlist film can fill
- * any slot, and an empty slot borrows from the nearest tier. `exclude` supports "swap this one".
+ * any slot, and an empty slot borrows from the nearest tier. `exclude` supports "swap this one". At most `maxAnimated`
+ * animated films (see animationCap); `wider` (see widerPools) is where a live-action stand-in comes from when the
+ * narrowed pool has none.
  */
-export function finalThree(pool: PoolFilm[], exclude: Set<number> = new Set()): Pick[] {
-  const sorted = pool.filter((p) => !exclude.has(p.id)).sort((a, b) => b.baseScore - a.baseScore);
-  if (sorted.length && sorted.every((p) => p.onWatchlist))
-    return sorted.slice(0, 3).map((p) => ({ ...p, slot: "from your watchlist", borrowedFrom: null }));
+export function finalThree(pool: PoolFilm[], exclude: Set<number> = new Set(), maxAnimated = Infinity, wider: PoolFilm[][] = []): Pick[] {
+  const byScore = (src: PoolFilm[]) => src.filter((p) => !exclude.has(p.id)).sort((a, b) => b.baseScore - a.baseScore);
+  const sorted = byScore(pool);
+  const widerSorted = wider.map(byScore);
   const picks: Pick[] = [];
   const used = new Set<number>();
+  // Where to look for each slot. Once the animation cap is reached: a live-action film from the narrowed pool, then
+  // from the wider pools (undoing one answer at a time), and only then an animated one, since three picks beat two.
+  const live = (p: PoolFilm) => !isAnimated(p);
+  const any = () => true;
+  const passes = (): [PoolFilm[], (p: PoolFilm) => boolean][] =>
+    picks.filter(isAnimated).length >= maxAnimated
+      ? [[sorted, live], ...widerSorted.map((w): [PoolFilm[], (p: PoolFilm) => boolean] => [w, live]), [sorted, any]]
+      : [[sorted, any]];
+  if (sorted.length && sorted.every((p) => p.onWatchlist)) {
+    for (let k = 0; k < 3; k++) {
+      const c = passes().map(([src, ok]) => src.find((p) => ok(p) && !used.has(p.id))).find(Boolean);
+      if (!c) break;
+      picks.push({ ...c, slot: "from your watchlist", borrowedFrom: null });
+      used.add(c.id);
+    }
+    return picks;
+  }
   for (const want of ["well-known", "middle", "hidden gem"] as Tier[]) {
     const order = TIER_ORDER.slice().sort((a, b) => Math.abs(TIER_ORDER.indexOf(a) - TIER_ORDER.indexOf(want)) - Math.abs(TIER_ORDER.indexOf(b) - TIER_ORDER.indexOf(want)));
-    for (const tier of order) {
-      const c = sorted.find((p) => (p.tier === tier || p.onWatchlist) && !used.has(p.id));
-      if (c) {
-        picks.push({ ...c, slot: c.onWatchlist ? "from your watchlist" : want, borrowedFrom: c.onWatchlist || tier === want ? null : tier });
-        used.add(c.id);
-        break;
+    slot: for (const [src, ok] of passes()) {
+      for (const tier of order) {
+        const c = src.find((p) => (p.tier === tier || p.onWatchlist) && !used.has(p.id) && ok(p));
+        if (c) {
+          picks.push({ ...c, slot: c.onWatchlist ? "from your watchlist" : want, borrowedFrom: c.onWatchlist || tier === want ? null : tier });
+          used.add(c.id);
+          break slot;
+        }
       }
     }
   }
   return picks;
+}
+
+export const isAnimated = (p: PoolFilm) => p.genres.includes("Animation");
+
+/**
+ * How many animated films the final three (and swaps) may hold: any number if the user chose the Animation mood,
+ * otherwise one, so a session that never asked for animation doesn't end up mostly cartoons.
+ */
+export const animationCap = (s: SessionState) =>
+  s.answers.some((a) => a.key === "mood" && a.label === MOODS.find((m) => m.key === "animated")!.label) ? Infinity : 1;
+
+/**
+ * The session's earlier, wider pools, narrowest first: the answers replayed on the full pool, leaving off the last one,
+ * then the last two, and so on. The first answer (watchlist or new) is always kept, and so is the mainstream opt-in.
+ */
+export function widerPools(s: SessionState, full: PoolFilm[]): PoolFilm[][] {
+  const pools: PoolFilm[][] = [];
+  let cur: SessionState = { pool: full, answers: [] };
+  for (const a of s.answers.slice(0, -1)) {
+    cur = answer(cur, a.key, a.label);
+    pools.push(pickable({ pool: cur.pool, answers: s.answers }));
+  }
+  return pools.reverse();
 }
 
 /** True if the user asked for "Something new": then nothing from their watchlist, even in a swap. */
@@ -235,11 +279,14 @@ export function swapPick(
   shown: Set<number>,
   noWatchlist = false,
   noMainstream = false,
+  maxAnimated = Infinity,
 ): Pick | null {
   const cur = picks[index];
+  // the other picks already use up the animation cap: the replacement has to be live action
+  const noAnimated = picks.filter((q, j) => j !== index && isAnimated(q)).length >= maxAnimated;
   for (const source of [narrowed, full]) {
     const c = source
-      .filter((p) => !shown.has(p.id) && !picks.some((q) => q.id === p.id) && !(noWatchlist && p.onWatchlist) && !(noMainstream && p.mainstream))
+      .filter((p) => !shown.has(p.id) && !picks.some((q) => q.id === p.id) && !(noWatchlist && p.onWatchlist) && !(noMainstream && p.mainstream) && !(noAnimated && isAnimated(p)))
       .sort((a, b) => b.baseScore - a.baseScore)
       .find((p) => (cur.slot === "from your watchlist" ? p.onWatchlist : p.tier === cur.slot || p.onWatchlist));
     if (c) return { ...c, slot: c.onWatchlist ? "from your watchlist" : cur.slot, borrowedFrom: null };

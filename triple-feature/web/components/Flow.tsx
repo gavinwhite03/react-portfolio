@@ -19,6 +19,8 @@ import {
   viableOptions,
   wantsNew,
   allowsMainstream,
+  animationCap,
+  widerPools,
   pickable,
 } from "@/lib/engine/questions";
 import { withBase } from "@/lib/basePath";
@@ -147,7 +149,7 @@ export default function Flow() {
 
   const finish = useCallback(
     (s: SessionState) => {
-      const p = spreadBecause(finalThree(pickable(s)));
+      const p = spreadBecause(finalThree(pickable(s), undefined, animationCap(s), data ? widerPools(s, data.pool) : []));
       setPicks(p);
       setShown(new Set(p.map((x) => x.id)));
       // Insights lean toward the genre the session went for (the mood answer, else what the picks share),
@@ -179,7 +181,7 @@ export default function Flow() {
   // `fromWatchlist`: the user asked for something new, but only watchlist films are left and they said that's fine
   const swap = (i: number, fromWatchlist = false) => {
     if (!session || !data) return;
-    const repl = swapPick(picks, i, session.pool, data.pool, shown, wantsNew(session) && !fromWatchlist, !allowsMainstream(session));
+    const repl = swapPick(picks, i, session.pool, data.pool, shown, wantsNew(session) && !fromWatchlist, !allowsMainstream(session), animationCap(session));
     if (!repl) return;
     getExtras(repl.id);
     // Re-share the comparisons with the full candidate lists from the pool
@@ -285,13 +287,13 @@ export default function Flow() {
               canSwap={
                 !!session &&
                 !!data &&
-                swapPick(picks, step.i, session.pool, data.pool, shown, wantsNew(session), !allowsMainstream(session)) !== null
+                swapPick(picks, step.i, session.pool, data.pool, shown, wantsNew(session), !allowsMainstream(session), animationCap(session)) !== null
               }
               watchlistLeft={
                 !!session &&
                 !!data &&
                 wantsNew(session) &&
-                swapPick(picks, step.i, session.pool, data.pool, shown, false, !allowsMainstream(session)) !== null
+                swapPick(picks, step.i, session.pool, data.pool, shown, false, !allowsMainstream(session), animationCap(session)) !== null
               }
               onSwap={(fromWatchlist) => swap(step.i, fromWatchlist)}
               onNext={() => setStep(step.i + 1 < picks.length ? { kind: "reveal", i: step.i + 1 } : { kind: "summary" })}
@@ -386,14 +388,14 @@ function Landing({ onStart }: { onStart: () => void }) {
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="h-7 w-10 bg-[var(--key)]" />
-          <span className="text-sm font-medium">Movie Suggestions</span>
+          <span className="text-sm font-medium">Triple Feature</span>
         </div>
         <span className="hidden text-sm text-[var(--ink-dim)] sm:block">Now showing: your three</span>
       </header>
-      <MovieLetters />
+      <TitleLetters />
       <div>
         <div className="flex items-baseline gap-4">
-          <span className="blanka text-2xl sm:text-3xl">MOVIE</span>
+          <span className="blanka text-2xl sm:text-3xl">TRIPLE FEATURE</span>
           <span className="text-[var(--ink-dim)] sm:text-lg">Find your three</span>
         </div>
         <h1 className="display title mt-1 text-[2.3rem] sm:text-[3.4rem]">Three films for tonight</h1>
@@ -415,16 +417,17 @@ function Landing({ onStart }: { onStart: () => void }) {
 }
 
 /** The big spaced-out title on the curtain, in the spotlight. */
-function MovieLetters() {
+function TitleLetters() {
   return (
-    <div className="movie-letters blanka title my-auto flex w-full items-center justify-between py-[min(2.5rem,calc(var(--vh,1vh)*4.5))] pl-[calc(var(--vw,1vw)*4)] text-[length:min(calc(var(--vw,1vw)*17.5),calc(var(--vh,1vh)*20))] leading-none sm:px-[calc(var(--vw,1vw)*4)] sm:text-[length:min(calc(var(--vw,1vw)*15),calc(var(--vh,1vh)*20))] lg:text-[length:min(12.5rem,calc(var(--vh,1vh)*20))]" aria-hidden>
+    <div className="movie-letters blanka title my-auto flex w-full items-center justify-between py-[min(2.5rem,calc(var(--vh,1vh)*4.5))] pl-[calc(var(--vw,1vw)*4)] text-[length:min(calc(var(--vw,1vw)*14.5),calc(var(--vh,1vh)*17))] leading-none sm:px-[calc(var(--vw,1vw)*4)] sm:text-[length:min(calc(var(--vw,1vw)*12.5),calc(var(--vh,1vh)*17))] lg:text-[length:min(10.5rem,calc(var(--vh,1vh)*17))]" aria-hidden>
       <span className="relative">
         <span className="absolute -left-[0.22em] -top-[0.24em] h-[1.36em] w-[1.36em] border border-[color-mix(in_srgb,var(--key)_45%,transparent)] bg-[rgba(13,10,11,0.45)]" />
-        <span className="relative">M</span>
+        <span className="relative">T</span>
       </span>
-      <span>O</span>
-      <span>V</span>
+      <span>R</span>
       <span>I</span>
+      <span>P</span>
+      <span>L</span>
       <span>E</span>
     </div>
   );

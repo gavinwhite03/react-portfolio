@@ -282,7 +282,7 @@ body {
   letter-spacing: -0.01em;
   line-height: 0.98;
 }
-/* Blanka: only for the MOVIE wordmark on the main page (single weight, so no faux bold) */
+/* Blanka: only for the TRIPLE / FEATURE wordmark on the main page (single weight, so no faux bold) */
 .blanka {
   font-family: var(--font-blanka), var(--font-work), system-ui, sans-serif;
   font-weight: 400;

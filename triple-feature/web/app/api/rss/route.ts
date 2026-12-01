@@ -8,7 +8,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "That doesn't look like a Letterboxd username." }, { status: 400 });
   }
   const res = await fetch(`https://letterboxd.com/${user}/rss/`, {
-    headers: { "User-Agent": "movie-suggestions/0.1" },
+    headers: { "User-Agent": "triple-feature/0.1" },
     redirect: "follow",
     signal: AbortSignal.timeout(10000),
   }).catch(() => null);
