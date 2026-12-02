@@ -2,26 +2,31 @@ import React from 'react'
 
 const About = () => {
   return (
-    <div name='about' className='w-full h-screen bg-[#0a192f] text-gray-300'>
-        <div className='flex flex-col justify-center items-center w-full h-full'>
-            <div className='max-w-[1000px] w-full px-4 grid grid-cols-2 gap-8'>
-                <div className='sm:text-left pb-8'>
-                    <p className='text-4xl sm:text-5xl font-bold inline border-b-4 border-pink-600'>About</p>
-                </div>
-            </div>
-            <div className='max-w-[1000px] w-full px-4 grid sm:grid-cols-2 gap-8'>
-                <div>
-                    <p className='sm:text-center text-4xl font-bold'>Hi. I'm Gavin, please take a look around.</p>
-                </div>
-            
-                <div>
-                    <p className='text-left'>I am passionate about buliding software that improves the lives of others and those around me.
-                    My specialty is creating exellent software for clients ranging from individual, to small businesses, and even large corporations.
-                    </p>
-                </div>
-            </div>
+    <section name='about' className='w-full bg-white text-ink'>
+      <div className='max-w-[1000px] mx-auto px-6 py-24 sm:py-32 grid md:grid-cols-2 gap-10 md:gap-16 md:items-center'>
+        <div>
+          <p className='eyebrow text-accent'>About</p>
+          <h2 className='mt-4 text-3xl sm:text-4xl font-bold leading-tight'>
+            Hi, I'm Gavin. Please take a look around.
+          </h2>
         </div>
-    </div>
+        <div className='space-y-5 text-[17px] leading-8 text-ink-soft'>
+          <p>
+            I graduated in Computer Science from York St John University in the UK, where I specialised in
+            data science and machine learning with Python.
+          </p>
+          <p>
+            I like building software end to end, from data pipelines and models to the web apps that put them
+            in people's hands. The projects below are personal ones I've built to sharpen those skills, and
+            I'm looking for my first role as a data scientist or software engineer.
+          </p>
+          <p>
+            As a semi-professional footballer and lifelong sports fan, I'm always looking for new ways to use
+            data to understand performance and outcomes in sport.
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
 

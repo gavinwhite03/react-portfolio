@@ -1,27 +1,38 @@
 import React from 'react'
-import {HiArrowNarrowRight} from 'react-icons/hi'
-import {Link} from 'react-scroll'
+import { HiChevronDown } from 'react-icons/hi'
+import { Link } from 'react-scroll'
+import FluidBackground from './FluidBackground.jsx'
 
 const Home = () => {
   return (
-    <div name='home' className='w-full h-screen bg-[#0a192f]'>
-        {/* Container */}
-        <div className='max-w-[1000px] mx-auto px-8 flex flex-col justify-center h-full'>
-            <p className='text-2xl text-pink-600'>Hi, my name is</p>
-            <h1 className='text-4xl sm:text-7xl font-bold text-[#ccd6f6]'>Gavin White</h1>
-            <h2 className='text-4xl sm:text-7xl font-bold text-[#8892b0]'>I'm a Data Scientist and Software Engineer</h2>
-            <p className='text-[#8892b0] py-4 max-w-[700px]'>I'm a Computer Science student at York St. John University in the UK.
-            I specialize in Data Science and Machine Learning using python. Currently, 
-            I'm working on learning AI development and expanding my machine learning knowledge. As a semi-professional football player and avid sports enthusiast, I look for different ways to leverage data science to analyze sports performance and outcomes.  </p>
-            <div>
-                <button className='text-white group border-2 px-6 py-3 my-2 flex items-center hover:bg-pink-600 hover:border-pink-600'>
-                  <Link to="work" smooth={true} duration={500}>View Work</Link>
-                <span className='group-hover:rotate-90 duration-300'>
-                    <HiArrowNarrowRight className='ml-3'/>
-                </span>
-                </button>
-            </div>
-        </div> 
+    <div name='home' className='relative w-full h-screen min-h-[560px] overflow-hidden bg-navy'>
+      <div className='absolute inset-0'>
+        <FluidBackground />
+      </div>
+
+      <div className='relative z-[1] h-full max-w-[1000px] mx-auto px-6 flex flex-col justify-center items-center text-center text-white'>
+        <p className='text-xs sm:text-sm font-bold uppercase tracking-[0.35em] text-white/90'>
+          Data Scientist &amp; Software Engineer
+        </p>
+        <h1 className='mt-6 text-5xl sm:text-7xl font-bold tracking-tight drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]'>
+          Gavin White
+        </h1>
+        <p className='mt-6 text-base sm:text-lg font-semibold leading-relaxed text-white/90'>
+          Computer Science graduate, York St John University
+          <br />
+          Machine learning &middot; web apps &middot; sports analytics
+        </p>
+      </div>
+
+      <Link
+        to='about'
+        smooth={true}
+        duration={600}
+        aria-label='Scroll to about'
+        className='absolute z-[1] bottom-6 left-1/2 -translate-x-1/2 text-white/80 hover:text-white cursor-pointer animate-nudge'
+      >
+        <HiChevronDown size={40} />
+      </Link>
     </div>
   )
 }

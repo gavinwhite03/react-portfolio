@@ -1,124 +1,128 @@
 import React from 'react'
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom'
 import premScraping from '../assests/premScraping.png'
-import whats4dinnerTEST from '../assests/card-img.png'
-import whats4dinnerCODE from '../assests/card-img-code.png'
+import whats4dinner from '../assests/whats4dinner.webp'
 import LMS from '../assests/LMS.png'
-import tripleFeature from '../assests/tripleFeature.jpg'
+import tripleFeature from '../assests/tripleFeature.avif'
+
+// `router: true` links stay inside this React app (react-router <Link>).
+// Triple Feature is a separate Next.js app served at /triple-feature by the
+// rewrite in vercel.json, so it needs a full page load (<a>).
+const PROJECTS = [
+  {
+    eyebrow: 'Web app · Next.js',
+    title: 'Triple Feature: three film picks in a 3D theatre',
+    tags: ['Next.js', 'Three.js', 'Recommendations'],
+    description:
+      'Reads your Letterboxd history and picks three films for tonight, presented on the screens of a 3D movie theatre.',
+    image: tripleFeature,
+    links: [
+      { label: 'Try it out', href: '/triple-feature' },
+      { label: 'Code', href: 'https://github.com/gavinwhite03/react-portfolio/tree/main/triple-feature' },
+    ],
+  },
+  {
+    eyebrow: 'Web app · React',
+    title: "What's 4 Dinner: recipes from what's in your pantry",
+    tags: ['React', 'TypeScript'],
+    description:
+      'Add the ingredients you already have and get recipe ideas you can actually cook tonight.',
+    image: whats4dinner,
+    links: [
+      { label: 'Try it out', href: '/whats-4-dinner', router: true },
+      { label: 'Code', href: 'https://github.com/gavinwhite03/whats-4-dinner' },
+    ],
+  },
+  {
+    eyebrow: 'Data science · Python',
+    title: 'Premier League scraping and match predictions',
+    tags: ['Python', 'Machine learning', 'Web scraping'],
+    description:
+      'Scrapes match data from recent seasons and trains a machine-learning model to predict the outcome of Premier League fixtures.',
+    image: premScraping,
+    links: [{ label: 'Code', href: 'https://github.com/gavinwhite03/Football-Data-Scraping' }],
+  },
+  {
+    eyebrow: 'Databases · PHP',
+    title: 'Library inventory management system',
+    tags: ['PHP', 'SQL'],
+    description:
+      'A database-backed web app for managing a library catalogue: books, members and loans.',
+    image: LMS,
+    links: [{ label: 'Code', href: 'https://github.com/gavinwhite03/Library-Inventory-Management-System-' }],
+  },
+]
+
+const ProjectLink = ({ label, href, router }) => {
+  const cls =
+    'text-xs font-bold uppercase tracking-[0.2em] text-ink hover:text-accent transition-colors'
+  const content = (
+    <>
+      {label} <span aria-hidden='true'>&#10142;</span>
+    </>
+  )
+  if (router) return <Link to={href} className={cls}>{content}</Link>
+  const external = href.startsWith('http')
+  return (
+    <a href={href} className={cls} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+      {content}
+    </a>
+  )
+}
+
+const ProjectRow = ({ project, flip }) => (
+  <article className='grid md:grid-cols-2 gap-10 md:gap-16 items-center'>
+    <div className={flip ? 'md:order-2' : ''}>
+      <p className='eyebrow text-ink-faint'>{project.eyebrow}</p>
+      <h3 className='mt-3 text-2xl sm:text-3xl font-bold leading-snug text-ink'>{project.title}</h3>
+      <div className='mt-4 flex flex-wrap gap-2'>
+        {project.tags.map((t) => (
+          <span
+            key={t}
+            className='px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-[0.15em] text-accent bg-accent/10'
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <p className='mt-5 text-[16px] leading-7 text-ink-soft'>{project.description}</p>
+      <div className='mt-6 flex flex-wrap gap-x-8 gap-y-3'>
+        {project.links.map((l) => (
+          <ProjectLink key={l.label} {...l} />
+        ))}
+      </div>
+    </div>
+
+    <div className={`relative ${flip ? 'md:order-1' : ''}`}>
+      {/* offset colour block behind the image */}
+      <div
+        className={`absolute top-8 bottom-8 w-16 bg-accent ${flip ? '-left-4 sm:-left-6' : '-right-4 sm:-right-6'}`}
+        aria-hidden='true'
+      />
+      <img
+        src={project.image}
+        alt=''
+        className='relative w-full aspect-square object-cover shadow-xl shadow-black/15'
+        loading='lazy'
+      />
+    </div>
+  </article>
+)
 
 const Work = () => {
   return (
-    <div name='work' className='w-full md:h-screen text-gray-300 bg-[#0a192f]'>
-        <div className='max-w-[1000px] mx-auto p-4 flex flex-col justify-center w-full h-full'>
-            <div className='pb-8'>
-                <p className='text-4xl sm:text-5xl font-bold inline border-b-4 text-gray-300 border-pink-600'>Work</p>
-                <p className='py-6 font-bold text-2xl text-[#8892b0]'>Check out some of my recent work!</p>
-            </div>
+    <section name='work' className='w-full bg-paper text-ink overflow-hidden'>
+      <div className='max-w-[1000px] mx-auto px-6 py-24 sm:py-32'>
+        <p className='eyebrow text-accent'>Work</p>
+        <h2 className='mt-4 text-3xl sm:text-4xl font-bold'>Selected projects</h2>
 
-            {/* Container */}
-            <div className='grid sm:grid-cols-1 md:grid-cols-3 gap-4'>
-
-            {/* Grid Item */}
-                <div
-                className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-                style={{backgroundImage: `url(${premScraping})`}}>
-                
-                    
-                    {/* Hover Effects */}
-                    <div className='opacity-0 group-hover:opacity-100 text-center'>
-                        <span className='text-2xl font-bold text-white tracking-wider'>
-                            Premier League Scraping and Predictions
-                        </span>
-                        <div className='pt-8 text-center'>
-                            <a href='https://github.com/gavinwhite03/Football-Data-Scraping'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Grid Item 2 */}
-                <Link to="/whats-4-dinner">
-                <div
-                    style={{backgroundImage: `url(${whats4dinnerTEST})`}}
-                    className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'>
-                    
-                    <div className='opacity-0 group-hover:opacity-100 text-center'>
-                    <span className='text-2xl font-bold text-white tracking-wider'>
-                        What's 4 Dinner
-                    </span>
-                    <div className='pt-8 text-center'>
-                        <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                        Try It Out!
-                        </button>
-                    </div>
-                    </div>
-                </div>
-                </Link>
-
-                {/* Grid Item 3 */}
-                <div
-                style={{backgroundImage: `url(${whats4dinnerCODE})`}}
-                className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'>
-                    
-                    {/* Hover Effects */}
-                    <div className='opacity-0 group-hover:opacity-100 text-center'>
-                        <span className='text-2xl font-bold text-white tracking-wider'>
-                            What's 4 Dinner
-                        </span>
-                        <div className='pt-8 text-center'>
-                            <a href='https://github.com/gavinwhite03/whats-4-dinner'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
-                            </a>
-                        </div>
-                    </div>  
-                </div>
-
-                {/* Grid Item 4 */}
-                <div
-                style={{backgroundImage: `url(${LMS})`}}
-                className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'>
-                    
-                    {/* Hover Effects */}
-                    <div className='opacity-0 group-hover:opacity-100 text-center'>
-                        <span className='text-2xl font-bold text-white tracking-wider'>
-                            Library Management System
-                        </span>
-                        <div className='pt-8 text-center'>
-                            <a href='https://ysjcs.net/~gavin.white/Databases_Assesment/'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Demo</button>
-                            </a>
-                            <a href='https://github.com/gavinwhite03/Library-Inventory-Management-System-'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Grid Item 5: a separate Next.js app (triple-feature/web), served at /triple-feature by the
-                    rewrite in vercel.json, so it's a full page load (<a>), not a router <Link> */}
-                <div
-                style={{backgroundImage: `url(${tripleFeature})`}}
-                className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'>
-
-                    {/* Hover Effects */}
-                    <div className='opacity-0 group-hover:opacity-100 text-center'>
-                        <span className='text-2xl font-bold text-white tracking-wider'>
-                            Triple Feature
-                        </span>
-                        <div className='pt-8 text-center'>
-                            <a href='/triple-feature'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Try It Out!</button>
-                            </a>
-                            <a href='https://github.com/gavinwhite03/react-portfolio/tree/main/triple-feature'>
-                                <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>Code</button>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div className='mt-16 space-y-24 sm:space-y-32'>
+          {PROJECTS.map((p, i) => (
+            <ProjectRow key={p.title} project={p} flip={i % 2 === 1} />
+          ))}
         </div>
-    </div>
+      </div>
+    </section>
   )
 }
 
