@@ -5,6 +5,7 @@ import Skills from "./components/Skills.jsx";
 import Home from "./components/home.jsx";
 import Work from "./components/Work.jsx";
 import Contact from "./components/Contact.jsx";
+import FluidCursor from "./components/FluidCursor.jsx";
 import RecipeHome from './components/recipe-app/Home.tsx';
 import Recipes from './components/recipe-app/Recipes.tsx';
 import RecipeDetail from './components/recipe-app/RecipeDetails.tsx';
@@ -23,6 +24,8 @@ function PortfolioLayout() {
       <Skills />
       <Work />
       <Contact />
+      {/* cursor trail for every section below the hero */}
+      <FluidCursor />
     </div>
   );
 }
