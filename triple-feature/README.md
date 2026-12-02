@@ -4,6 +4,9 @@ A web app that reads your Letterboxd history, asks a few questions about tonight
 whole thing plays out inside a 3D movie theatre: you walk in, take your seat, and each page is projected onto the
 screen.
 
+It also has **Rerate** at `/triple-feature/rerate`, a quick way to rerate your whole Letterboxd history and export a
+CSV that changes ratings only, leaving your diary as it is. See [Rerate](#rerate).
+
 ```
 web/        the app (Next.js 16, React 19, TypeScript, three.js)
 analysis/   the research bench (Python): catalog download, model experiments, and the export of the app's data
@@ -175,6 +178,33 @@ If the lightmap can't load, the room falls back to live lighting: a spotlight an
   about 30 fps.
 - It renders at full quality (4× MSAA) when still and at a lighter buffer while moving.
 - The page's text isn't moved every frame, so the browser doesn't re-rasterize it constantly.
+
+## Rerate
+
+A separate page, at `/triple-feature/rerate`, for rerating your whole history quickly. Drop your export `.zip`, then:
+
+1. **Filters.** Choose which films to rerate: only ratings set before a date ("over a year ago") and/or only some
+   star levels. Everything else keeps its rating.
+2. **Benchmarks.** One "bar" film per rating, the film that just earns it (a suggestion is filled in for each). Bar
+   films are the fixed reference, so they're skipped in the quick pass and edge check.
+3. **Quick pass.** One film at a time, one key each: `←` half a star lower, `→` half a star higher (Shift for a full
+   star), Space keep, `↑` not sure. Best tier first, oldest rating first. A "not sure" film is placed on the spot:
+   it gets the highest rating whose bar it matches or beats, walking one rating at a time from where it is now
+   (usually 1 to 3 questions, `←` yes / `→` no).
+4. **Edge check.** Per rating, two screens: tap the films that deserve half a star more, then the ones that deserve
+   half a star less. Films the edge check just moved aren't offered straight back.
+5. **Review & export.** Before/after chart, every film at its new rating, a change table, and the CSV downloads.
+
+Optional tools: a **tier board** (drag or select films between ratings, or send them to the benchmark check) and
+**head-to-head** ranking of one rating at a time (binary insertion), with buttons to move a ranked tier's best film up
+or its worst film down.
+
+The CSV has only `LetterboxdURI, Title, Year, Rating`, and only for films whose rating changed. Films are matched by
+their `boxd.it` link, and there's deliberately no `WatchedDate`, so the import changes film ratings and leaves diary
+entries, reviews and tags as they are. Diary entries keep the rating you gave on the day. A three-film test batch
+(diary films first) lets you check that before importing everything. Progress and undo history live in the page, and
+the session is saved in `localStorage`. Posters come from the bundled catalog (`POST /api/posters`), with no TMDB call.
+Code: `lib/rerate/model.ts`, `components/Rerate.tsx`.
 
 ## Attribution
 
