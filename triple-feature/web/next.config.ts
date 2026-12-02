@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   // The engine reads its static data files (public TMDB + MovieLens aggregates) at request time.
   outputFileTracingIncludes: {
     "/api/pool": ["./data/**/*"],
+    "/api/posters": ["./data/**/*"],
   },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "image.tmdb.org" }],

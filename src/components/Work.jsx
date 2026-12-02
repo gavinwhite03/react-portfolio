@@ -2,12 +2,12 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import premScraping from '../assests/premScraping.png'
 import whats4dinner from '../assests/whats4dinner.webp'
-import LMS from '../assests/LMS.png'
+import rerate from '../assests/rerate.jpg'
 import tripleFeature from '../assests/tripleFeature.avif'
 
 // `router: true` links stay inside this React app (react-router <Link>).
-// Triple Feature is a separate Next.js app served at /triple-feature by the
-// rewrite in vercel.json, so it needs a full page load (<a>).
+// Triple Feature (and Rerate, a page inside it) is a separate Next.js app served
+// at /triple-feature by the rewrite in vercel.json, so it needs a full page load (<a>).
 const PROJECTS = [
   {
     eyebrow: 'Web app · Next.js',
@@ -43,13 +43,16 @@ const PROJECTS = [
     links: [{ label: 'Code', href: 'https://github.com/gavinwhite03/Football-Data-Scraping' }],
   },
   {
-    eyebrow: 'Databases · PHP',
-    title: 'Library inventory management system',
-    tags: ['PHP', 'SQL'],
+    eyebrow: 'Web app · Next.js',
+    title: 'Rerate: rerate your whole Letterboxd history',
+    tags: ['Next.js', 'TypeScript', 'UX'],
     description:
-      'A database-backed web app for managing a library catalogue: books, members and loans.',
-    image: LMS,
-    links: [{ label: 'Code', href: 'https://github.com/gavinwhite03/Library-Inventory-Management-System-' }],
+      'Rerate hundreds of films in minutes: pick a benchmark film for each rating, go through your films one arrow key at a time, then export a CSV that updates your Letterboxd ratings and leaves your diary untouched.',
+    image: rerate,
+    links: [
+      { label: 'Try it out', href: '/triple-feature/rerate' },
+      { label: 'Code', href: 'https://github.com/gavinwhite03/react-portfolio/tree/main/triple-feature#rerate' },
+    ],
   },
 ]
 
