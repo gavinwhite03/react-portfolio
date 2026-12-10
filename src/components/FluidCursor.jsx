@@ -16,13 +16,13 @@ import React, { useEffect, useRef } from 'react'
 const CONFIG = {
   SIM_RES: 128,
   DYE_RES: 512,
-  DENSITY_DISSIPATION: 2.2,
+  DENSITY_DISSIPATION: 3.2,
   VELOCITY_DISSIPATION: 0.8,
   PRESSURE: 0.4,
   PRESSURE_ITERATIONS: 10,
   CURL: 14,
-  SPLAT_RADIUS: 0.12,
-  SPLAT_FORCE: 4000,
+  SPLAT_RADIUS: 0.08,
+  SPLAT_FORCE: 3000,
   IDLE_MS: 4000, // stop simulating this long after the last movement
 }
 
@@ -31,7 +31,7 @@ const DYE_COLORS = [
   [0.86, 0.15, 0.47],
   [0.95, 0.35, 0.62],
 ]
-const DYE_STRENGTH = 0.12
+const DYE_STRENGTH = 0.07
 
 const BASE_VERT = `#version 300 es
 precision highp float;
@@ -144,7 +144,7 @@ void main() {
   float i = max(c.r, max(c.g, c.b));
   vec3 hue = c / max(i, 0.0001);
   // soft tone-map to an opacity, capped so text underneath stays readable
-  float a = min(i / (1.0 + i) * 1.8, 0.4);
+  float a = min(i / (1.0 + i) * 1.6, 0.22);
   o = vec4(hue * a, a);   // premultiplied alpha
 }`,
 }
