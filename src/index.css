@@ -33,11 +33,42 @@
         #0a192f;
 }
 
+/* Project flip cards */
+.flip-card {
+    perspective: 1600px;
+}
+.flip-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+.flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.flip-back {
+    transform: rotateY(180deg);
+}
+/* the list items on the card back shouldn't pick up the global li padding */
+.flip-back li {
+    padding-left: 0;
+    padding-right: 0;
+    cursor: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
     .animate-nudge {
         animation: none;
+    }
+    .flip-inner {
+        transition: none;
     }
 }

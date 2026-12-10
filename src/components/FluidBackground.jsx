@@ -67,9 +67,10 @@ void main() {
 }
 `
 
-// Render below native resolution; the fluid is soft so upscaling is invisible
-// and it keeps the shader cheap on laptops and phones.
-const RENDER_SCALE = 0.5
+// Render at the screen's pixel density so the marbling stays crisp on
+// high-DPI displays; capped at 2x so 3x phones don't pay for pixels nobody
+// can see.
+const MAX_PIXEL_RATIO = 2
 
 const FluidBackground = ({ className = '' }) => {
   const canvasRef = useRef(null)
@@ -112,8 +113,9 @@ const FluidBackground = ({ className = '' }) => {
     const speed = reduceMotion ? 0.15 : 1
 
     const resize = () => {
-      const w = Math.max(1, Math.floor(canvas.clientWidth * RENDER_SCALE))
-      const h = Math.max(1, Math.floor(canvas.clientHeight * RENDER_SCALE))
+      const scale = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
+      const w = Math.max(1, Math.floor(canvas.clientWidth * scale))
+      const h = Math.max(1, Math.floor(canvas.clientHeight * scale))
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w
         canvas.height = h
