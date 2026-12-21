@@ -2,9 +2,8 @@ import React, { useEffect, useRef } from 'react'
 
 // Full-screen marbled "fluid" background: a WebGL fragment shader that layers
 // domain-warped noise (fbm fed back into itself) and maps it onto the site's
-// navy / blue / purple / pink palette. It ignores the cursor; FluidCursor
-// layers the interactive simulation on top. Falls back to a CSS gradient
-// without WebGL.
+// navy / blue / purple / pink palette. It ignores the cursor. Falls back to a
+// CSS gradient without WebGL.
 
 const VERT = `
 attribute vec2 aPos;
