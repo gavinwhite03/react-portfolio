@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Razor's mark (same drawing as src/pages/RazorLogo.tsx), standing upright, centred in a square tile. -->
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CB9E6"/>
+      <stop offset="0.55" stop-color="#6EA2D6"/>
+      <stop offset="1" stop-color="#4F86BE"/>
+    </linearGradient>
+    <mask id="cut">
+      <rect width="48" height="48" fill="#fff"/>
+      <rect x="12.5" y="22.9" width="23" height="2.2" rx="1.1" fill="#000"/>
+      <circle cx="24" cy="24" r="3.4" fill="#000"/>
+      <circle cx="13" cy="24" r="1.7" fill="#000"/>
+      <circle cx="35" cy="24" r="1.7" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="rotate(90 24 24)" mask="url(#cut)">
+    <path d="M5.5 16.5 H42.5 a2.5 2.5 0 0 1 2.5 2.5 V21.6 a2.4 2.4 0 0 0 0 4.8 V29 a2.5 2.5 0 0 1 -2.5 2.5 H5.5 a2.5 2.5 0 0 1 -2.5 -2.5 V26.4 a2.4 2.4 0 0 0 0 -4.8 V19 a2.5 2.5 0 0 1 2.5 -2.5 Z" fill="url(#steel)"/>
+    <rect x="6" y="18" width="36" height="1.3" rx="0.65" fill="#D9E8F7" opacity="0.9"/>
+    <rect x="6" y="28.7" width="36" height="1.3" rx="0.65" fill="#D9E8F7" opacity="0.55"/>
+    <path d="M8.5 21.4 L12.5 21.4" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>
