@@ -15,20 +15,6 @@ import crmWorkOrder from '../assests/crm/work-order.webp'
 import crmMaterialOrder from '../assests/crm/material-order.webp'
 import crmCatalog from '../assests/crm/catalog.webp'
 import razorCover from '../assests/razor/cover.avif'
-import razorPoster from '../assests/razor/poster.webp'
-import razorDemo from '../assests/razor/demo.webm'
-
-// Razor isn't hosted, so "Watch it play" opens a screen recording of the hero
-// game in the same in-page viewer the CRM screenshots use.
-const RAZOR_GALLERY = [
-  {
-    video: razorDemo,
-    src: razorPoster,
-    title: 'Kasparov vs Topalov, 1999',
-    caption:
-      'Kasparov sacrifices a rook on move 24 with the game level. Sharpness turns red and stays there: every move after it is hard for a human to find.',
-  },
-]
 
 // Screenshots from a local copy of the CRM running on anonymised data, shown
 // in-page instead of linking to the live app (which holds real business data).
@@ -83,6 +69,8 @@ const CRM_GALLERY = [
 // `router: true` links stay inside this React app (react-router <Link>).
 // Triple Feature (and Rerate, a page inside it) is a separate Next.js app served
 // at /triple-feature by the rewrite in vercel.json, so it needs a full page load (<a>).
+// Razor's demo is a static build in public/razor (`npm run build:demo` in the razor
+// repo's web/ folder), so it also needs a full page load.
 // `gallery: true` opens the in-page screenshot gallery instead of navigating.
 const PROJECTS = [
   {
@@ -101,9 +89,8 @@ const PROJECTS = [
       "Paste any Lichess game and a FastAPI service analyses it the same way, at each player's own rating.",
     ],
     stack: ['Python', 'Stockfish', 'Maia-2', 'LightGBM', 'FastAPI', 'React', 'TypeScript', 'D3'],
-    gallery: RAZOR_GALLERY,
     links: [
-      { label: 'Watch it play', gallery: true },
+      { label: 'Try the demo', href: '/razor/' },
       { label: 'Code', href: 'https://github.com/gavinwhite03/razor' },
     ],
   },
@@ -372,7 +359,7 @@ const Gallery = ({ project, onClose }) => {
       <div className='flex items-center justify-between gap-4 px-4 sm:px-8 py-4' onClick={(e) => e.stopPropagation()}>
         <div className='min-w-0'>
           <p className='eyebrow text-accent'>
-            {shots.length > 1 ? `${index + 1} / ${shots.length}` : 'Demo'}
+            {index + 1} / {shots.length}
           </p>
           <p className='mt-1 truncate text-lg sm:text-xl font-bold'>{shot.title}</p>
         </div>
@@ -388,79 +375,57 @@ const Gallery = ({ project, onClose }) => {
       </div>
 
       <div className='relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-20'>
-        {shot.video ? (
-          <video
-            key={shot.video}
-            src={shot.video}
-            poster={shot.src}
-            aria-label={`${shot.title}: ${shot.caption}`}
-            className='max-h-full max-w-full rounded-md shadow-2xl shadow-black/50'
-            onClick={(e) => e.stopPropagation()}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-          />
-        ) : (
-          <img
-            key={shot.src}
-            src={shot.src}
-            alt={`${shot.title}: ${shot.caption}`}
-            className='max-h-full max-w-full object-contain rounded-md shadow-2xl shadow-black/50'
-            onClick={(e) => e.stopPropagation()}
-          />
-        )}
-        {shots.length > 1 && (
-          <>
-            <button
-              type='button'
-              aria-label='Previous screenshot'
-              onClick={(e) => {
-                e.stopPropagation()
-                go(-1)
-              }}
-              className='absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 hover:bg-accent w-11 h-11 text-2xl transition-colors'
-            >
-              &#8249;
-            </button>
-            <button
-              type='button'
-              aria-label='Next screenshot'
-              onClick={(e) => {
-                e.stopPropagation()
-                go(1)
-              }}
-              className='absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 hover:bg-accent w-11 h-11 text-2xl transition-colors'
-            >
-              &#8250;
-            </button>
-          </>
-        )}
+        <img
+          key={shot.src}
+          src={shot.src}
+          alt={`${shot.title}: ${shot.caption}`}
+          className='max-h-full max-w-full object-contain rounded-md shadow-2xl shadow-black/50'
+          onClick={(e) => e.stopPropagation()}
+        />
+        <button
+          type='button'
+          aria-label='Previous screenshot'
+          onClick={(e) => {
+            e.stopPropagation()
+            go(-1)
+          }}
+          className='absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 hover:bg-accent w-11 h-11 text-2xl transition-colors'
+        >
+          &#8249;
+        </button>
+        <button
+          type='button'
+          aria-label='Next screenshot'
+          onClick={(e) => {
+            e.stopPropagation()
+            go(1)
+          }}
+          className='absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 hover:bg-accent w-11 h-11 text-2xl transition-colors'
+        >
+          &#8250;
+        </button>
       </div>
 
       <div className='px-4 sm:px-8 pt-4 pb-5' onClick={(e) => e.stopPropagation()}>
         <p className='mx-auto max-w-[760px] text-center text-sm sm:text-[15px] leading-relaxed text-light/90'>
           {shot.caption}
         </p>
-        {shots.length > 1 && (
-          <div className='mt-4 flex justify-center gap-2 overflow-x-auto pb-1'>
-            {shots.map((s, i) => (
-              <button
-                key={s.title}
-                type='button'
-                onClick={() => setIndex(i)}
-                aria-label={`Show ${s.title}`}
-                aria-current={i === index}
-                className={`flex-none w-16 h-10 sm:w-20 sm:h-12 overflow-hidden rounded ring-2 transition ${
-                  i === index ? 'ring-accent opacity-100' : 'ring-transparent opacity-50 hover:opacity-90'
-                }`}
-              >
-                <img src={s.src} alt='' className='w-full h-full object-cover object-top' />
-              </button>
-            ))}
-          </div>
-        )}
+        <div className='mt-4 flex justify-center gap-2 overflow-x-auto pb-1'>
+          {shots.map((s, i) => (
+            <button
+              key={s.title}
+              type='button'
+              onClick={() => setIndex(i)}
+              aria-label={`Show ${s.title}`}
+              aria-current={i === index}
+              className={`flex-none w-16 h-10 sm:w-20 sm:h-12 overflow-hidden rounded ring-2 transition ${
+                i === index ? 'ring-accent opacity-100' : 'ring-transparent opacity-50 hover:opacity-90'
+              }`}
+            >
+              <img src={s.src} alt='' className='w-full h-full object-cover object-top' />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )
